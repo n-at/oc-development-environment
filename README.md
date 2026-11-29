@@ -165,6 +165,8 @@ In project opened at OpenCode:
 
 ## MCP
 
+[awesome-mcp.tools](https://awesome-mcp.tools/) - MCP registry
+
 Add configuration into project `opencode.json`.
 
 ### [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)

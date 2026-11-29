@@ -23,6 +23,9 @@ ARG GOLANG_VERSION="1.27"
 ARG NODE_MAJOR="26"
 ARG POSTGRES_DBA_MCP_VERSION="0.4.2"
 ARG DBHUB_VERSION="2.1.0"
+ARG DDGS_VERSION="9.16.1"
+ARG GRAPHIFY_VERSION="0.9.123"
+ARG MARKITDOWN_VERSION="0.1.9"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
 
 ###############################################################################
@@ -168,7 +171,7 @@ RUN if [ ${INSTALL_POSTGRES_DBA_MCP} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_DDGS} -ne 0 ]; then \
-        pipx install --global ddgs[mcp]; \
+        pipx install --global "ddgs[mcp]==${DDGS_VERSION}"; \
     fi
 
 ###############################################################################
@@ -184,7 +187,9 @@ RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_GRAPHIFY} -ne 0 ]; then \
-    pipx install --global "graphifyy[pdf, office, svg, mcp, sql, postgres]"; \
+    pipx install --global \
+        "graphifyy==${GRAPHIFY_VERSION}" \
+        "graphifyy[pdf, office, svg, mcp, sql, postgres]==${GRAPHIFY_VERSION}"; \
     fi
 
 ###############################################################################
@@ -204,8 +209,9 @@ RUN if [ ${INSTALL_GHIDRA} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
     pipx install --global \
-        "markitdown[pdf, docx, pptx, xls, xlsx]" \
-        "markitdown-mcp"; \
+        "markitdown==${MARKITDOWN_VERSION}" \
+        "markitdown[pdf, docx, pptx, xls, xlsx]==${MARKITDOWN_VERSION}" \
+        "markitdown-mcp==${MARKITDOWN_VERSION}"; \
     fi
 
 ###############################################################################
