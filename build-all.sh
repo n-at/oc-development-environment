@@ -1,0 +1,18 @@
+#!/bin/bash
+
+docker image build \
+    --build-arg INSTALL_CPP=1 \
+    --build-arg INSTALL_GOLANG=1 \
+    --build-arg INSTALL_JAVA=1 \
+    --build-arg INSTALL_RUST=1 \
+    --build-arg INSTALL_PHP=1 \
+    --build-arg INSTALL_MERCURIAL=1 \
+    --build-arg INSTALL_IMAGEMAGICK=1 \
+    --build-arg INSTALL_LIBREOFFICE=1 \
+    --build-arg INSTALL_POSTGRES_DBA_MCP=1 \
+    --build-arg INSTALL_DBHUB=1 \
+    --build-arg INSTALL_DDGS=1 \
+    --build-arg INSTALL_GRAPHIFY=1 \
+    --build-arg INSTALL_GHIDRA=1 \
+    --build-arg INSTALL_MARKITDOWN=1 \
+    -t opencode:latest .

@@ -5,16 +5,19 @@ Contains:
 + OpenCode 2.4
 + Ubuntu 26.04
 + Python 3.14 + pip
-+ OpenJDK 25 + maven
-+ Rust 1.93 + cargo
-+ PHP 8.5 + composer
-+ Go 1.27
 + Node.js 26 + npm
-+ [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
-+ [ddgs](https://github.com/deedy5/ddgs)
-+ [dbhub](https://github.com/bytebase/dbhub)
-+ [Graphify](https://github.com/Graphify-Labs/graphify)
-+ [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
++ (optional) OpenJDK 25 + maven + gradle
++ (optional) Rust 1.93 + cargo
++ (optional) PHP 8.5 + composer
++ (optional) Go 1.27
++ (optional) Imagemagick
++ (optional) LibreOffice
++ (optional) [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
++ (optional) [ddgs](https://github.com/deedy5/ddgs)
++ (optional) [dbhub](https://github.com/bytebase/dbhub)
++ (optional) [Graphify](https://github.com/Graphify-Labs/graphify)
++ (optional) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
++ (optional) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 
 ## Build
 
@@ -74,7 +77,7 @@ Memory explorer will be available at http://localhost:4747
 
 ### [plannotator](https://github.com/backnotprop/plannotator)
 
-Installation:
+Installation (or upgrade):
 
 ```bash
 curl -fsSL https://plannotator.ai/install.sh | bash
@@ -204,6 +207,19 @@ Add configuration into project `opencode.json`.
           "--port", "9876",
           "--dsn", "postgres://username:password@localhost:5432/dbname"
         ],
+      },
+    },
+  },
+```
+
+### [markitdown-mcp](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)
+
+```json
+"mcp": {
+    "servers": {
+      "maritdown": {
+        "type": "local",
+        "command": ["markitdown-mcp"],
       },
     },
   },

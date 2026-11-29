@@ -3,19 +3,20 @@ FROM ubuntu:26.04
 ARG OPENCODE_UID="1000"
 ARG OPENCODE_GID="1000"
 
-ARG INSTALL_CPP="1"
-ARG INSTALL_GOLANG="1"
-ARG INSTALL_JAVA="1"
-ARG INSTALL_RUST="1"
-ARG INSTALL_PHP="1"
-ARG INSTALL_MERCURIAL="1"
-ARG INSTALL_IMAGEMAGICK="1"
-ARG INSTALL_LIBREOFFICE="1"
-ARG INSTALL_POSTGRES_DBA_MCP="1"
-ARG INSTALL_DBHUB="1"
-ARG INSTALL_DDGS="1"
-ARG INSTALL_GRAPHIFY="1"
-ARG INSTALL_GHIDRA="1"
+ARG INSTALL_CPP="0"
+ARG INSTALL_GOLANG="0"
+ARG INSTALL_JAVA="0"
+ARG INSTALL_RUST="0"
+ARG INSTALL_PHP="0"
+ARG INSTALL_MERCURIAL="0"
+ARG INSTALL_IMAGEMAGICK="0"
+ARG INSTALL_LIBREOFFICE="0"
+ARG INSTALL_POSTGRES_DBA_MCP="0"
+ARG INSTALL_DBHUB="0"
+ARG INSTALL_DDGS="0"
+ARG INSTALL_GRAPHIFY="0"
+ARG INSTALL_MARKITDOWN="0"
+ARG INSTALL_GHIDRA="0"
 
 ARG OPENCODE_VERSION="2.4.2"
 ARG GOLANG_VERSION="1.27"
@@ -36,19 +37,20 @@ RUN apt-get update &&\
         pipx \
         wget \
         curl \
-        ca-certificates \
-        gnupg \
         mc \
         nano \
         micro \
         jq \
         yq \
+        net-tools \
+        iputils-ping \
+        ca-certificates \
         pkg-config \
+        gnupg \
         software-properties-common \
         locales \
         sudo \
-        net-tools \
-        iputils-ping &&\
+        &&\
     \
     if [ ${INSTALL_CPP} -ne 0 ]; then \
         apt-get install -y build-essential cmake; \
@@ -63,7 +65,7 @@ RUN apt-get update &&\
     fi &&\
     \
     if [ ${INSTALL_JAVA} -ne 0 ]; then \
-        apt-get install -y openjdk-25-jdk maven; \
+        apt-get install -y openjdk-25-jdk maven gradle; \
     fi &&\
     \
     if [ ${INSTALL_PHP} -ne 0 ]; then \
@@ -182,14 +184,7 @@ RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_GRAPHIFY} -ne 0 ]; then \
-    pipx install --global \
-        "graphifyy" \
-        "graphifyy[pdf]" \
-        "graphifyy[office]" \
-        "graphifyy[svg]" \
-        "graphifyy[mcp]" \
-        "graphifyy[sql]" \
-        "graphifyy[postgres]"; \
+    pipx install --global "graphifyy[pdf, office, svg, mcp, sql, postgres]"; \
     fi
 
 ###############################################################################
@@ -201,6 +196,16 @@ RUN if [ ${INSTALL_GHIDRA} -ne 0 ]; then \
         wget -O ghidra.zip "https://github.com/NationalSecurityAgency/ghidra/releases/download/${GHIDRA_VERSION}.zip" &&\
         unzip ghidra.zip &&\
         rm ghidra.zip; \
+    fi
+
+###############################################################################
+# markitdown
+###############################################################################
+
+RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
+    pipx install --global \
+        "markitdown[pdf, docx, pptx, xls, xlsx]" \
+        "markitdown-mcp"; \
     fi
 
 ###############################################################################
