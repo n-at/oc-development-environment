@@ -6,18 +6,20 @@ Contains:
 + Ubuntu 26.04
 + Python 3.14 + pip
 + Node.js 26 + npm
-+ (optional) OpenJDK 25 + maven + gradle
-+ (optional) Rust 1.93 + cargo
-+ (optional) PHP 8.5 + composer
-+ (optional) Go 1.27
-+ (optional) Imagemagick
-+ (optional) LibreOffice
-+ (optional) [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
-+ (optional) [ddgs](https://github.com/deedy5/ddgs)
-+ (optional) [dbhub](https://github.com/bytebase/dbhub)
-+ (optional) [Graphify](https://github.com/Graphify-Labs/graphify)
-+ (optional) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
-+ (optional) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
++ (optional, `--build-arg INSTALL_CPP=1`) GCC, make, cmake
++ (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25 + maven + gradle
++ (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93 + cargo
++ (optional, `--build-arg INSTALL_PHP=1`) PHP 8.5 + composer
++ (optional, `--build-arg INSTALL_GOLANG=1`) Go 1.27
++ (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
++ (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
++ (optional, `--build-arg INSTALL_LIBREOFFICE=1`) LibreOffice
++ (optional, `--build-arg INSTALL_POSTGRES_DBA_MCP=1`) [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
++ (optional, `--build-arg INSTALL_DBHUB=1`) [dbhub](https://github.com/bytebase/dbhub)
++ (optional, `--build-arg INSTALL_DDGS=1`) [ddgs](https://github.com/deedy5/ddgs)
++ (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
++ (optional, `--build-arg INSTALL_MARKITDOWN=1`) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
++ (optional, `--build-arg INSTALL_GHIDRA=1`) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 
 ## Build
 
