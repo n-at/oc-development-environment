@@ -26,6 +26,7 @@ ARG DBHUB_VERSION="2.1.0"
 ARG DDGS_VERSION="9.16.1"
 ARG GRAPHIFY_VERSION="0.9.123"
 ARG MARKITDOWN_VERSION="0.1.9"
+ARG MARKITDOWN_MCP_VERSION="0.0.1a8"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
 
 ###############################################################################
@@ -211,7 +212,7 @@ RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
     pipx install --global \
         "markitdown==${MARKITDOWN_VERSION}" \
         "markitdown[pdf, docx, pptx, xls, xlsx]==${MARKITDOWN_VERSION}" \
-        "markitdown-mcp==${MARKITDOWN_VERSION}"; \
+        "markitdown-mcp==${MARKITDOWN_MCP_VERSION}"; \
     fi
 
 ###############################################################################
