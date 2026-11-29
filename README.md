@@ -159,6 +159,7 @@ In project opened at OpenCode:
 + [Skills](https://www.skills.sh/) - skills registry
 + [github/awesome-copilot](https://github.com/github/awesome-copilot)
 + [obra/superpowers](https://github.com/obra/superpowers)
++ [mattpocock/skills](https://github.com/mattpocock/skills)
 + [affaan-m/ECC](https://github.com/affaan-m/ECC)
 + [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)
 + [nat/oc-mwg](https://code.doublebyte.ru/nat/oc-modern-web-guidance)
