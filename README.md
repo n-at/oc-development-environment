@@ -60,7 +60,7 @@ Use WebUI: `docker exec -it opencode opencode pair` And open link.
 Installation. Add plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-  "plugins": ["opencode-mem@2.43.0"]
+  "plugins": ["opencode-mem@2.45.0"]
 ```
 
 Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
@@ -206,12 +206,11 @@ Add configuration into project `opencode.json`.
     "servers": {
       "dbhub": {
         "type": "local",
-        "command": [
-          "dbhub", 
-          "--transport", "http",
-          "--port", "9876",
-          "--dsn", "postgres://username:password@localhost:5432/dbname"
-        ],
+        "command": ["dbhub"],
+        "environment": {
+          "DSN": "postgres://username:password@localhost:5432/dbname",
+          "TRANSPORT": "stdio",
+        },
       },
     },
   },

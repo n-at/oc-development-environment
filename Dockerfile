@@ -188,9 +188,7 @@ RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_GRAPHIFY} -ne 0 ]; then \
-    pipx install --global \
-        "graphifyy==${GRAPHIFY_VERSION}" \
-        "graphifyy[pdf, office, svg, mcp, sql, postgres]==${GRAPHIFY_VERSION}"; \
+        pipx install --global "graphifyy[pdf, office, svg, mcp, sql, postgres]==${GRAPHIFY_VERSION}"; \
     fi
 
 ###############################################################################
@@ -210,8 +208,7 @@ RUN if [ ${INSTALL_GHIDRA} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
     pipx install --global \
-        "markitdown==${MARKITDOWN_VERSION}" \
-        "markitdown[pdf, docx, pptx, xls, xlsx]==${MARKITDOWN_VERSION}" \
+        "markitdown[all]==${MARKITDOWN_VERSION}" \
         "markitdown-mcp==${MARKITDOWN_MCP_VERSION}"; \
     fi
 
