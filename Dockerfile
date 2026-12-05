@@ -17,6 +17,7 @@ ARG INSTALL_DDGS="0"
 ARG INSTALL_GRAPHIFY="0"
 ARG INSTALL_MARKITDOWN="0"
 ARG INSTALL_GHIDRA="0"
+ARG INSTALL_RIZIN="0"
 
 ARG OPENCODE_VERSION="2.4.4"
 ARG GOLANG_VERSION="1.27"
@@ -200,6 +201,17 @@ RUN if [ ${INSTALL_GHIDRA} -ne 0 ]; then \
         wget -O ghidra.zip "https://github.com/NationalSecurityAgency/ghidra/releases/download/${GHIDRA_VERSION}.zip" &&\
         unzip ghidra.zip &&\
         rm ghidra.zip; \
+    fi
+
+###############################################################################
+# rizin
+###############################################################################
+
+RUN if [ ${INSTALL_RIZIN} -ne 0 ]; then \
+        echo 'deb http://download.opensuse.org/repositories/home:/RizinOrg/xUbuntu_24.04/ /' | tee /etc/apt/sources.list.d/home:RizinOrg.list &&\
+        curl -fsSL https://download.opensuse.org/repositories/home:RizinOrg/xUbuntu_24.04/Release.key | gpg --dearmor | tee /etc/apt/trusted.gpg.d/home_RizinOrg.gpg > /dev/null &&\
+        apt-get update &&\
+        apt-get install -y rizin; \
     fi
 
 ###############################################################################

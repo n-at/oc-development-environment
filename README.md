@@ -20,6 +20,7 @@ Contains:
 + (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
 + (optional, `--build-arg INSTALL_MARKITDOWN=1`) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
 + (optional, `--build-arg INSTALL_GHIDRA=1`) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
++ (optional, `--build-arg INSTALL_RIZIN=1`) [rizin](https://github.com/rizinorg/rizin)
 
 ## Build
 
@@ -57,12 +58,12 @@ Connect to local [ollama](https://github.com/ollama/ollama). Add to `~/.config/o
 
 ```json
 "providers": {
-    "ollama": {
-      "settings": {
-        "baseURL": "http://127.0.0.1:11434/v1",
-      },
+  "ollama": {
+    "settings": {
+      "baseURL": "http://127.0.0.1:11434/v1",
     },
   },
+},
 ```
 
 ## Plugins and skills
@@ -101,14 +102,14 @@ Configuration. Add plugin to `~/.config/opencode/opencode.json`:
 
 ```json
 "plugins": [
-    {
-        "package": "@plannotator/opencode@latest",
-        "options": {
-            "workflow": "plan-agent",
-            "planningAgents": ["plan"]
-        }
-    }
-]
+{
+  "package": "@plannotator/opencode@latest",
+  "options": {
+      "workflow": "plan-agent",
+      "planningAgents": ["plan"]
+    },
+  },
+],
 ```
 
 Environment. To use as remote service:
@@ -131,6 +132,8 @@ npx rea-agents@latest setup --client opencode
 ```
 
 Build image with `--build-arg INSTALL_GHIDRA=1` to enable [Ghidra](https://github.com/NationalSecurityAgency/ghidra) reverse-engineering tools.
+
+Build image with `--build-arg INSTALL_RIZIN=1` to enable [Rizin](https://github.com/rizinorg/rizin) reverse-engineering framework.
 
 ### [find-skills](https://github.com/vercel-labs/skills)
 
@@ -186,57 +189,57 @@ Add configuration into project `opencode.json`.
 
 ```json
 "mcp": {
-    "servers": {
-      "pg": {
-        "type": "local",
-        "command": ["postgres-dba-mcp"],
-        "environment": {
-          "DATABASE_URI": "postgres://username:password@localhost:5432/dbname"
-        },
+  "servers": {
+    "pg": {
+      "type": "local",
+      "command": ["postgres-dba-mcp"],
+      "environment": {
+        "DATABASE_URI": "postgres://username:password@localhost:5432/dbname"
       },
     },
   },
+},
 ```
 
 ### [ddgs](https://github.com/deedy5/ddgs)
 
 ```json
 "mcp": {
-    "servers": {
-      "ddgs": {
-        "type": "local",
-        "command": ["ddgs", "mcp"],
-      },
+  "servers": {
+    "ddgs": {
+      "type": "local",
+      "command": ["ddgs", "mcp"],
     },
   },
+},
 ```
 
 ### [dbhub](https://github.com/bytebase/dbhub)
 
 ```json
 "mcp": {
-    "servers": {
-      "dbhub": {
-        "type": "local",
-        "command": ["dbhub"],
-        "environment": {
-          "DSN": "postgres://username:password@localhost:5432/dbname",
-          "TRANSPORT": "stdio",
-        },
+  "servers": {
+    "dbhub": {
+      "type": "local",
+      "command": ["dbhub"],
+      "environment": {
+        "DSN": "postgres://username:password@localhost:5432/dbname",
+        "TRANSPORT": "stdio",
       },
     },
   },
+},
 ```
 
 ### [markitdown-mcp](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)
 
 ```json
 "mcp": {
-    "servers": {
-      "maritdown": {
-        "type": "local",
-        "command": ["markitdown-mcp"],
-      },
+  "servers": {
+    "markitdown": {
+      "type": "local",
+      "command": ["markitdown-mcp"],
     },
   },
+},
 ```

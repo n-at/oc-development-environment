@@ -14,5 +14,6 @@ docker image build \
     --build-arg INSTALL_DDGS=1 \
     --build-arg INSTALL_GRAPHIFY=1 \
     --build-arg INSTALL_GHIDRA=1 \
+    --build-arg INSTALL_RIZIN=1 \
     --build-arg INSTALL_MARKITDOWN=1 \
     -t opencode:latest .
