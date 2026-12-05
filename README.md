@@ -53,6 +53,18 @@ Use TUI: `docker exec -it opencode opencode`
 
 Use WebUI: `docker exec -it opencode opencode pair` And open link.
 
+Connect to local [ollama](https://github.com/ollama/ollama). Add to `~/.config/opencode/opencode.json`:
+
+```json
+"providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+      },
+    },
+  },
+```
+
 ## Plugins and skills
 
 ### [opencode-mem](https://github.com/tickernelz/opencode-mem)
@@ -60,7 +72,7 @@ Use WebUI: `docker exec -it opencode opencode pair` And open link.
 Installation. Add plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-  "plugins": ["opencode-mem@2.45.0"]
+"plugins": ["opencode-mem@2.45.0"]
 ```
 
 Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
