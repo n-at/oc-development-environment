@@ -16,10 +16,12 @@ ARG INSTALL_DBHUB="0"
 ARG INSTALL_DDGS="0"
 ARG INSTALL_GRAPHIFY="0"
 ARG INSTALL_MARKITDOWN="0"
+ARG INSTALL_REDIS_MCP_SERVER="0"
+ARG INSTALL_MONGODB_LENS="0"
 ARG INSTALL_GHIDRA="0"
 ARG INSTALL_RIZIN="0"
 
-ARG OPENCODE_VERSION="2.4.4"
+ARG OPENCODE_VERSION="2.4.5"
 ARG GOLANG_VERSION="1.27"
 ARG NODE_MAJOR="26"
 ARG POSTGRES_DBA_MCP_VERSION="0.4.2"
@@ -28,6 +30,8 @@ ARG DDGS_VERSION="9.16.1"
 ARG GRAPHIFY_VERSION="0.9.125"
 ARG MARKITDOWN_VERSION="0.1.9"
 ARG MARKITDOWN_MCP_VERSION="0.0.1a8"
+ARG REDIS_MCP_SERVER_VERSION="0.5.1"
+ARG MONGODB_LENS_VERSION="9.2.0"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
 
 ###############################################################################
@@ -222,6 +226,22 @@ RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
     pipx install --global \
         "markitdown[all]==${MARKITDOWN_VERSION}" \
         "markitdown-mcp==${MARKITDOWN_MCP_VERSION}"; \
+    fi
+
+###############################################################################
+# redis-mcp-server
+###############################################################################
+
+RUN if [ ${INSTALL_REDIS_MCP_SERVER} -ne 0 ]; then \
+        pipx install --global "redis-mcp-server==${REDIS_MCP_SERVER_VERSION}"; \
+    fi
+
+###############################################################################
+# mongodb-lens
+###############################################################################
+
+RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
+        npm install --g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
     fi
 
 ###############################################################################

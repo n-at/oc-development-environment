@@ -16,4 +16,6 @@ docker image build \
     --build-arg INSTALL_GHIDRA=1 \
     --build-arg INSTALL_RIZIN=1 \
     --build-arg INSTALL_MARKITDOWN=1 \
+    --build-arg INSTALL_REDIS_MCP_SERVER=1 \
+    --build-arg INSTALL_MONGODB_LENS=1 \
     -t opencode:latest .

@@ -17,8 +17,10 @@ Contains:
 + (optional, `--build-arg INSTALL_POSTGRES_DBA_MCP=1`) [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
 + (optional, `--build-arg INSTALL_DBHUB=1`) [dbhub](https://github.com/bytebase/dbhub)
 + (optional, `--build-arg INSTALL_DDGS=1`) [ddgs](https://github.com/deedy5/ddgs)
-+ (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
++ (optional, `--build-arg INSTALL_REDIS_MCP_SERVER=1`) [redis-mcp-server](https://github.com/redis/mcp-redis)
++ (optional, `--build-arg INSTALL_MONGODB_LENS=1`) [mongodb-lens](https://github.com/furey/mongodb-lens)
 + (optional, `--build-arg INSTALL_MARKITDOWN=1`) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
++ (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
 + (optional, `--build-arg INSTALL_GHIDRA=1`) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 + (optional, `--build-arg INSTALL_RIZIN=1`) [rizin](https://github.com/rizinorg/rizin)
 
@@ -36,7 +38,6 @@ docker image build \
   --build-arg OPENCODE_GID=$(id -g) \
   -t opencode:latest \
   .
-
 ```
 
 Other available build args see in `Dockerfile`.
@@ -239,6 +240,40 @@ Add configuration into project `opencode.json`.
     "markitdown": {
       "type": "local",
       "command": ["markitdown-mcp"],
+    },
+  },
+},
+```
+
+### [redis-mcp-server](https://github.com/redis/mcp-redis)
+
+```json
+"mcp": {
+  "servers": {
+    "redis": {
+      "type": "local",
+      "command": ["redis-mcp-server"],
+      "environment": {
+        "REDIS_HOST": "localhost",
+        "REDIS_PORT": "6379",
+        "REDIS_DB": "0",
+      },
+    },
+  },
+},
+```
+
+### [mongodb-lens](https://github.com/furey/mongodb-lens)
+
+```json
+"mcp": {
+  "servers": {
+    "mongodb": {
+      "type": "local",
+      "command": ["mongodb-lens"],
+      "environment": {
+        "CONFIG_MONGO_URI": "mongodb://username:password@hostname:27017/mydatabase?authSource=admin",
+      },
     },
   },
 },
