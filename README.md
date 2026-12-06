@@ -4,8 +4,9 @@ Contains:
 
 + OpenCode 2.4
 + Ubuntu 26.04
-+ Python 3.14 + pip
++ Python 3.14 + pipx
 + Node.js 26 + npm
++ git, wget, curl, mc, micro, jq, yq, ...
 + (optional, `--build-arg INSTALL_CPP=1`) GCC, make, cmake
 + (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25 + maven + gradle
 + (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93 + cargo

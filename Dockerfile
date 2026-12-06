@@ -20,6 +20,7 @@ ARG INSTALL_REDIS_MCP_SERVER="0"
 ARG INSTALL_MONGODB_LENS="0"
 ARG INSTALL_GHIDRA="0"
 ARG INSTALL_RIZIN="0"
+ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.4.5"
 ARG GOLANG_VERSION="1.27"
@@ -42,27 +43,34 @@ RUN apt-get update &&\
     apt-get install -y \
         git \
         python3 \
-        python3-pip \
         pipx \
-        wget \
-        curl \
         mc \
         nano \
         micro \
+        cloc \
         jq \
         yq \
-        net-tools \
-        iputils-ping \
+        7zip \
+        bzip2 \
+        gzip \
+        xz-utils \
+        zip \
         ca-certificates \
-        pkg-config \
+        curl \
+        wget \
+        openssl \
+        iputils-ping \
+        net-tools \
         gnupg \
+        pkg-config \
         software-properties-common \
         locales \
         sudo \
+        ${INSTALL_ADDITIONAL} \
         &&\
     \
     if [ ${INSTALL_CPP} -ne 0 ]; then \
-        apt-get install -y build-essential cmake; \
+        apt-get install -y gcc g++ gdb binutils make cmake; \
     fi &&\
     \
     if [ ${INSTALL_MERCURIAL} -ne 0 ]; then \
