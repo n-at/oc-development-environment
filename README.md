@@ -2,7 +2,7 @@
 
 Contains:
 
-+ OpenCode 2.4
++ OpenCode 2.5
 + Ubuntu 26.04
 + Python 3.14 + pipx
 + Node.js 26 + npm
