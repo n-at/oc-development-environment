@@ -9,7 +9,7 @@ docker image build \
     --build-arg INSTALL_MERCURIAL=1 \
     --build-arg INSTALL_IMAGEMAGICK=1 \
     --build-arg INSTALL_LIBREOFFICE=1 \
-    --build-arg INSTALL_POSTGRES_DBA_MCP=1 \
+    --build-arg INSTALL_POSTGRES_STEWARD_MCP=1 \
     --build-arg INSTALL_DBHUB=1 \
     --build-arg INSTALL_DDGS=1 \
     --build-arg INSTALL_GRAPHIFY=1 \

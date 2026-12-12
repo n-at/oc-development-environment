@@ -15,7 +15,7 @@ Contains:
 + (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
 + (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
 + (optional, `--build-arg INSTALL_LIBREOFFICE=1`) LibreOffice
-+ (optional, `--build-arg INSTALL_POSTGRES_DBA_MCP=1`) [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
++ (optional, `--build-arg INSTALL_POSTGRES_STEWARD_MCP=1`) [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
 + (optional, `--build-arg INSTALL_DBHUB=1`) [dbhub](https://github.com/bytebase/dbhub)
 + (optional, `--build-arg INSTALL_DDGS=1`) [ddgs](https://github.com/deedy5/ddgs)
 + (optional, `--build-arg INSTALL_REDIS_MCP_SERVER=1`) [redis-mcp-server](https://github.com/redis/mcp-redis)
@@ -187,14 +187,14 @@ In project opened at OpenCode:
 
 Add configuration into project `opencode.json`.
 
-### [postgres-dba-mcp](https://github.com/a-lafon/postgres-dba-mcp)
+### [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
 
 ```json
 "mcp": {
   "servers": {
     "pg": {
       "type": "local",
-      "command": ["postgres-dba-mcp"],
+      "command": ["postgres-steward-mcp"],
       "environment": {
         "DATABASE_URI": "postgres://username:password@localhost:5432/dbname"
       },

@@ -11,7 +11,7 @@ ARG INSTALL_PHP="0"
 ARG INSTALL_MERCURIAL="0"
 ARG INSTALL_IMAGEMAGICK="0"
 ARG INSTALL_LIBREOFFICE="0"
-ARG INSTALL_POSTGRES_DBA_MCP="0"
+ARG INSTALL_POSTGRES_STEWARD_MCP="0"
 ARG INSTALL_DBHUB="0"
 ARG INSTALL_DDGS="0"
 ARG INSTALL_GRAPHIFY="0"
@@ -25,7 +25,7 @@ ARG INSTALL_ADDITIONAL=""
 ARG OPENCODE_VERSION="2.5.0"
 ARG GOLANG_VERSION="1.27"
 ARG NODE_MAJOR="26"
-ARG POSTGRES_DBA_MCP_VERSION="0.4.2"
+ARG POSTGRES_STEWARD_MCP_VERSION="0.4.3"
 ARG DBHUB_VERSION="2.2.0"
 ARG DDGS_VERSION="9.16.1"
 ARG GRAPHIFY_VERSION="0.9.129"
@@ -166,18 +166,18 @@ RUN if [ ${INSTALL_GOLANG} -ne 0 ]; then \
     fi
 
 ###############################################################################
-# postgres-dba-mcp
+# postgres-steward-mcp
 ###############################################################################
 
-RUN if [ ${INSTALL_POSTGRES_DBA_MCP} -ne 0 ]; then \
+RUN if [ ${INSTALL_POSTGRES_STEWARD_MCP} -ne 0 ]; then \
         cd /tmp &&\
-        mkdir postgres-dba-mcp &&\
-        cd postgres-dba-mcp &&\
-        wget -O postgres-dba-mcp.tar.gz "https://github.com/a-lafon/postgres-dba-mcp/releases/download/v${POSTGRES_DBA_MCP_VERSION}/postgres-dba-mcp_${POSTGRES_DBA_MCP_VERSION}_linux_amd64.tar.gz" &&\
-        tar -xvf postgres-dba-mcp.tar.gz &&\
-        mv postgres-dba-mcp /usr/local/bin &&\
+        mkdir postgres-steward-mcp &&\
+        cd postgres-steward-mcp &&\
+        wget -O postgres-steward-mcp.tar.gz "https://github.com/a-lafon/postgres-steward-mcp/releases/download/v${POSTGRES_STEWARD_MCP_VERSION}/postgres-dba-mcp_${POSTGRES_STEWARD_MCP_VERSION}_linux_amd64.tar.gz" &&\
+        tar -xvf postgres-steward-mcp.tar.gz &&\
+        mv postgres-dba-mcp /usr/local/bin/postgres-steward-mcp &&\
         cd / &&\
-        rm -rf /tmp/postgres-dba-mcp; \
+        rm -rf /tmp/postgres-steward-mcp; \
     fi
 
 ###############################################################################
