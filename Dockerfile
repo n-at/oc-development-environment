@@ -25,7 +25,7 @@ ARG INSTALL_ADDITIONAL=""
 ARG OPENCODE_VERSION="2.5.0"
 ARG GOLANG_VERSION="1.27"
 ARG NODE_MAJOR="26"
-ARG POSTGRES_STEWARD_MCP_VERSION="0.4.3"
+ARG POSTGRES_STEWARD_MCP_VERSION="1.0.1"
 ARG DBHUB_VERSION="2.2.0"
 ARG DDGS_VERSION="9.16.1"
 ARG GRAPHIFY_VERSION="0.9.129"
@@ -173,7 +173,7 @@ RUN if [ ${INSTALL_POSTGRES_STEWARD_MCP} -ne 0 ]; then \
         cd /tmp &&\
         mkdir postgres-steward-mcp &&\
         cd postgres-steward-mcp &&\
-        wget -O postgres-steward-mcp.tar.gz "https://github.com/a-lafon/postgres-steward-mcp/releases/download/v${POSTGRES_STEWARD_MCP_VERSION}/postgres-dba-mcp_${POSTGRES_STEWARD_MCP_VERSION}_linux_amd64.tar.gz" &&\
+        wget -O postgres-steward-mcp.tar.gz "https://github.com/a-lafon/postgres-steward-mcp/releases/download/v${POSTGRES_STEWARD_MCP_VERSION}/postgres-steward-mcp_${POSTGRES_STEWARD_MCP_VERSION}_linux_amd64.tar.gz" &&\
         tar -xvf postgres-steward-mcp.tar.gz &&\
         mv postgres-dba-mcp /usr/local/bin/postgres-steward-mcp &&\
         cd / &&\
