@@ -175,7 +175,7 @@ RUN if [ ${INSTALL_POSTGRES_STEWARD_MCP} -ne 0 ]; then \
         cd postgres-steward-mcp &&\
         wget -O postgres-steward-mcp.tar.gz "https://github.com/a-lafon/postgres-steward-mcp/releases/download/v${POSTGRES_STEWARD_MCP_VERSION}/postgres-steward-mcp_${POSTGRES_STEWARD_MCP_VERSION}_linux_amd64.tar.gz" &&\
         tar -xvf postgres-steward-mcp.tar.gz &&\
-        mv postgres-dba-mcp /usr/local/bin/postgres-steward-mcp &&\
+        mv postgres-steward-mcp /usr/local/bin/ &&\
         cd / &&\
         rm -rf /tmp/postgres-steward-mcp; \
     fi
