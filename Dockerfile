@@ -264,4 +264,6 @@ RUN npm install -g "@opencode/cli@${OPENCODE_VERSION}"
 
 USER opencode
 
+WORKDIR /home/opencode
+
 CMD ["/bin/bash", "-c", "opencode serve --hostname 0.0.0.0 --port 4096"]
