@@ -5,13 +5,13 @@ Contains:
 + OpenCode 2.5
 + Ubuntu 26.04
 + Python 3.14, pipx
-+ Node.js 26, npm, npmx
++ Node.js 26, npm, npx
 + git, wget, curl, mc, micro, jq, yq, ...
 + (optional, `--build-arg INSTALL_CPP=1`) GCC, make, cmake
-+ (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25 + maven + gradle
-+ (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93 + cargo
++ (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25, maven, gradle
++ (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93, cargo
 + (optional, `--build-arg INSTALL_RUST_ANALYZER=1`) [rust-analyzer](https://github.com/rust-lang/rust-analyzer)
-+ (optional, `--build-arg INSTALL_PHP=1`) PHP 8.5 + composer
++ (optional, `--build-arg INSTALL_PHP=1`) PHP 8.5, composer
 + (optional, `--build-arg INSTALL_GOLANG=1`) Go 1.27
 + (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
 + (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
@@ -81,7 +81,7 @@ Connect to local [ollama](https://github.com/ollama/ollama). Add to `~/.config/o
 Installation. Add plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-"plugins": ["opencode-mem@2.45.0"]
+"plugins": ["opencode-mem@3.1.1"]
 ```
 
 Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
