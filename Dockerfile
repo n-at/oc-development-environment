@@ -167,7 +167,7 @@ Signed-By: /etc/apt/keyrings/nodesource.gpg" | tee /etc/apt/sources.list.d/nodes
 RUN if [ ${INSTALL_GOLANG} -ne 0 ]; then \
         add-apt-repository -y ppa:longsleep/golang-backports &&\
         apt-get update &&\
-        apt-get install -y "golang-${GOLANG_VERSION}" &&\
+        apt-get install -y golang gopls "golang-${GOLANG_VERSION}" &&\
         rm -rf /var/lib/apt/lists/*; \
     fi
 
