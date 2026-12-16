@@ -21,6 +21,7 @@ Contains:
 + (optional, `--build-arg INSTALL_REDIS_MCP_SERVER=1`) [redis-mcp-server](https://github.com/redis/mcp-redis)
 + (optional, `--build-arg INSTALL_MONGODB_LENS=1`) [mongodb-lens](https://github.com/furey/mongodb-lens)
 + (optional, `--build-arg INSTALL_MARKITDOWN=1`) [MarkItDown](https://github.com/microsoft/markitdown) + MCP
++ (optional, `--build-arg INSTALL_REA=1`) [rea](https://github.com/morluto/rea)
 + (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
 + (optional, `--build-arg INSTALL_GHIDRA=1`) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 + (optional, `--build-arg INSTALL_RIZIN=1`) [rizin](https://github.com/rizinorg/rizin)
@@ -132,7 +133,7 @@ Plannotator will be available at http://localhost:19432
 Installation:
 
 ```bash
-npx rea-agents@latest setup --client opencode
+npx rea setup --client opencode
 ```
 
 Build image with `--build-arg INSTALL_GHIDRA=1` to enable [Ghidra](https://github.com/NationalSecurityAgency/ghidra) reverse-engineering tools.

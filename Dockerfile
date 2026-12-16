@@ -18,6 +18,7 @@ ARG INSTALL_GRAPHIFY="0"
 ARG INSTALL_MARKITDOWN="0"
 ARG INSTALL_REDIS_MCP_SERVER="0"
 ARG INSTALL_MONGODB_LENS="0"
+ARG INSTALL_REA="0"
 ARG INSTALL_GHIDRA="0"
 ARG INSTALL_RIZIN="0"
 ARG INSTALL_PLAYWRIGHT_MCP="0"
@@ -35,6 +36,7 @@ ARG MARKITDOWN_VERSION="0.1.9"
 ARG MARKITDOWN_MCP_VERSION="0.0.1a8"
 ARG REDIS_MCP_SERVER_VERSION="0.5.1"
 ARG MONGODB_LENS_VERSION="9.2.0"
+ARG REA_VERSION="7.1.0"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
 ARG PLAYWRIGHT_MCP_VERSION="0.0.87"
 ARG PLAYWRIGHT_CLI_VERSION="0.1.26"
@@ -206,6 +208,14 @@ RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_GRAPHIFY} -ne 0 ]; then \
         pipx install --global "graphifyy[pdf, office, svg, mcp, sql, postgres]==${GRAPHIFY_VERSION}"; \
+    fi
+
+###############################################################################
+# rea
+###############################################################################
+
+RUN if [ ${INSTALL_REA} -ne 0 ]; then \
+        npm install -g "rea-agents@latest@${REA_VERSION}"; \
     fi
 
 ###############################################################################
