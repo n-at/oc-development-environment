@@ -21,4 +21,7 @@ docker image build \
     --build-arg INSTALL_MONGODB_LENS=1 \
     --build-arg INSTALL_PLAYWRIGHT_MCP=1 \
     --build-arg INSTALL_PLAYWRIGHT_CLI=1 \
+    --build-arg INSTALL_SERENA=1 \
+    --build-arg INSTALL_UV=1 \
+    --build-arg INSTALL_RUST_ANALYZER=1 \
     -t opencode:latest .

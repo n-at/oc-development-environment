@@ -7,10 +7,12 @@ ARG INSTALL_CPP="0"
 ARG INSTALL_GOLANG="0"
 ARG INSTALL_JAVA="0"
 ARG INSTALL_RUST="0"
+ARG INSTALL_RUST_ANALYZER="0"
 ARG INSTALL_PHP="0"
 ARG INSTALL_MERCURIAL="0"
 ARG INSTALL_IMAGEMAGICK="0"
 ARG INSTALL_LIBREOFFICE="0"
+ARG INSTALL_UV="0"
 ARG INSTALL_POSTGRES_STEWARD_MCP="0"
 ARG INSTALL_DBHUB="0"
 ARG INSTALL_DDGS="0"
@@ -23,6 +25,7 @@ ARG INSTALL_GHIDRA="0"
 ARG INSTALL_RIZIN="0"
 ARG INSTALL_PLAYWRIGHT_MCP="0"
 ARG INSTALL_PLAYWRIGHT_CLI="0"
+ARG INSTALL_SERENA="0"
 ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.5.1"
@@ -40,6 +43,8 @@ ARG REA_VERSION="7.1.0"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
 ARG PLAYWRIGHT_MCP_VERSION="0.0.87"
 ARG PLAYWRIGHT_CLI_VERSION="0.1.26"
+ARG SERENA_VERSION="2.1.0"
+ARG RUST_ANALYZER_VERSION="2026-12-14"
 
 ###############################################################################
 # general dependencies
@@ -116,6 +121,9 @@ RUN apt-get update &&\
         apt-get install -y libreoffice; \
     fi &&\
     \
+    if [ ${INSTALL_UV} -ne 0 ]; then \
+        pipx install --global uv; \
+    fi &&\
     rm -rf /var/lib/apt/lists/* &&\
     \
     locale-gen en_US.UTF-8
@@ -215,7 +223,7 @@ RUN if [ ${INSTALL_GRAPHIFY} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_REA} -ne 0 ]; then \
-        npm install -g "rea-agents@latest@${REA_VERSION}"; \
+        npm install -g "rea-agents@${REA_VERSION}"; \
     fi
 
 ###############################################################################
@@ -263,7 +271,7 @@ RUN if [ ${INSTALL_REDIS_MCP_SERVER} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
-        npm install --g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
+        npm install -g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
     fi
 
 ###############################################################################
@@ -271,7 +279,7 @@ RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_PLAYWRIGHT_CLI} -ne 0 ]; then \
-        npm install --g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}"; \
+        npm install -g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}"; \
     fi
 
 ###############################################################################
@@ -279,15 +287,27 @@ RUN if [ ${INSTALL_PLAYWRIGHT_CLI} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_PLAYWRIGHT_MCP} -ne 0 ]; then \
-        npm install --g "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}"; \
+        npm install -g "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}"; \
     fi
 
 ###############################################################################
-# mongodb-lens
+# serena
 ###############################################################################
 
-RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
-        npm install --g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
+RUN if [ ${INSTALL_SERENA} -ne 0 ]; then \
+        pipx install --global "serena-agent==${SERENA_VERSION}"; \
+    fi
+
+###############################################################################
+# rust-analyzer
+###############################################################################
+
+RUN if [ ${INSTALL_RUST_ANALYZER} -ne 0 ]; then \
+        cd /opt &&\
+        wget -O rust-analyzer.gz "https://github.com/rust-lang/rust-analyzer/releases/download/${RUST_ANALYZER_VERSION}/rust-analyzer-x86_64-unknown-linux-gnu.gz" &&\
+        gunzip rust-analyzer.gz &&\
+        chmod +x rust-analyzer &&\
+        mv rust-analyzer /usr/local/bin; \
     fi
 
 ###############################################################################

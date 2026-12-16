@@ -4,17 +4,19 @@ Contains:
 
 + OpenCode 2.5
 + Ubuntu 26.04
-+ Python 3.14 + pipx
-+ Node.js 26 + npm
++ Python 3.14, pipx
++ Node.js 26, npm, npmx
 + git, wget, curl, mc, micro, jq, yq, ...
 + (optional, `--build-arg INSTALL_CPP=1`) GCC, make, cmake
 + (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25 + maven + gradle
 + (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93 + cargo
++ (optional, `--build-arg INSTALL_RUST_ANALYZER=1`) [rust-analyzer](https://github.com/rust-lang/rust-analyzer)
 + (optional, `--build-arg INSTALL_PHP=1`) PHP 8.5 + composer
 + (optional, `--build-arg INSTALL_GOLANG=1`) Go 1.27
 + (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
 + (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
 + (optional, `--build-arg INSTALL_LIBREOFFICE=1`) LibreOffice
++ (optional, `--build-arg INSTALL_UV=1`) uv, uvx
 + (optional, `--build-arg INSTALL_POSTGRES_STEWARD_MCP=1`) [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
 + (optional, `--build-arg INSTALL_DBHUB=1`) [dbhub](https://github.com/bytebase/dbhub)
 + (optional, `--build-arg INSTALL_DDGS=1`) [ddgs](https://github.com/deedy5/ddgs)
@@ -27,6 +29,7 @@ Contains:
 + (optional, `--build-arg INSTALL_RIZIN=1`) [rizin](https://github.com/rizinorg/rizin)
 + (optional, `--build-arg INSTALL_PLAYWRIGHT_CLI=1`) [playwright-cli](https://github.com/microsoft/playwright-cli)
 + (optional, `--build-arg INSTALL_PLAYWRIGHT_MCP=1`) [playwright-mcp](https://github.com/microsoft/playwright-mcp)
++ (optional, `--build-arg INSTALL_SERENA=1`) [serena](https://github.com/oraios/serena)
 
 ## Build
 
@@ -194,6 +197,20 @@ Open dashboard:
 playwright-cli show --port=9223
 ```
 
+### [serena](https://github.com/oraios/serena)
+
+Install in project directory:
+
+```bash
+serena init
+```
+
+Download LSP components:
+
+```bash
+serena download-ls-dependencies cpp bash go html java markdown php_phpantom python rust typescript yaml json
+```
+
 ## Skill libraries
 
 + [Skills](https://www.skills.sh/) - skills registry
@@ -202,6 +219,7 @@ playwright-cli show --port=9223
 + [mattpocock/skills](https://github.com/mattpocock/skills)
 + [affaan-m/ECC](https://github.com/affaan-m/ECC)
 + [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)
++ [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
 + [nat/oc-mwg](https://code.doublebyte.ru/nat/oc-modern-web-guidance)
 
 ## MCP
