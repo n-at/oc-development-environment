@@ -24,6 +24,8 @@ Contains:
 + (optional, `--build-arg INSTALL_GRAPHIFY=1`) [Graphify](https://github.com/Graphify-Labs/graphify)
 + (optional, `--build-arg INSTALL_GHIDRA=1`) [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 + (optional, `--build-arg INSTALL_RIZIN=1`) [rizin](https://github.com/rizinorg/rizin)
++ (optional, `--build-arg INSTALL_PLAYWRIGHT_CLI=1`) [playwright-cli](https://github.com/microsoft/playwright-cli)
++ (optional, `--build-arg INSTALL_PLAYWRIGHT_MCP=1`) [playwright-mcp](https://github.com/microsoft/playwright-mcp)
 
 ## Build
 
@@ -171,6 +173,26 @@ In project opened at OpenCode:
 /graphify .
 ```
 
+### [playwright-cli](https://github.com/microsoft/playwright-cli)
+
+Install globally:
+
+```bash
+playwright-cli install --skills=agents --global
+```
+
+Install in project directory:
+
+```bash
+playwright-cli install --skills=agents
+```
+
+Open dashboard:
+
+```bash
+playwright-cli show --port=9223
+```
+
 ## Skill libraries
 
 + [Skills](https://www.skills.sh/) - skills registry
@@ -278,4 +300,16 @@ Add configuration into project `opencode.json`.
     },
   },
 },
+```
+
+### [playwright-mcp](https://github.com/microsoft/playwright-mcp)
+
+```json
+"mcp": {
+  "playwright": {
+    "type": "local",
+    "command": ["playwright-mcp"],
+    "enabled": true
+  }
+}
 ```

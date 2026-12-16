@@ -18,4 +18,6 @@ docker image build \
     --build-arg INSTALL_MARKITDOWN=1 \
     --build-arg INSTALL_REDIS_MCP_SERVER=1 \
     --build-arg INSTALL_MONGODB_LENS=1 \
+    --build-arg INSTALL_PLAYWRIGHT_MCP=1 \
+    --build-arg INSTALL_PLAYWRIGHT_CLI=1 \
     -t opencode:latest .

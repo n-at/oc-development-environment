@@ -20,6 +20,8 @@ ARG INSTALL_REDIS_MCP_SERVER="0"
 ARG INSTALL_MONGODB_LENS="0"
 ARG INSTALL_GHIDRA="0"
 ARG INSTALL_RIZIN="0"
+ARG INSTALL_PLAYWRIGHT_MCP="0"
+ARG INSTALL_PLAYWRIGHT_CLI="0"
 ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.5.1"
@@ -34,6 +36,8 @@ ARG MARKITDOWN_MCP_VERSION="0.0.1a8"
 ARG REDIS_MCP_SERVER_VERSION="0.5.1"
 ARG MONGODB_LENS_VERSION="9.2.0"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
+ARG PLAYWRIGHT_MCP_VERSION="0.0.87"
+ARG PLAYWRIGHT_CLI_VERSION="0.1.26"
 
 ###############################################################################
 # general dependencies
@@ -242,6 +246,30 @@ RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_REDIS_MCP_SERVER} -ne 0 ]; then \
         pipx install --global "redis-mcp-server==${REDIS_MCP_SERVER_VERSION}"; \
+    fi
+
+###############################################################################
+# mongodb-lens
+###############################################################################
+
+RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
+        npm install --g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
+    fi
+
+###############################################################################
+# playwright-cli
+###############################################################################
+
+RUN if [ ${INSTALL_PLAYWRIGHT_CLI} -ne 0 ]; then \
+        npm install --g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}"; \
+    fi
+
+###############################################################################
+# playwright-mcp
+###############################################################################
+
+RUN if [ ${INSTALL_PLAYWRIGHT_MCP} -ne 0 ]; then \
+        npm install --g "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}"; \
     fi
 
 ###############################################################################
