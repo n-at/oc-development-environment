@@ -131,12 +131,12 @@ PLANNOTATOR_BIN: "/home/opencode/.local/bin/plannotator"
 
 Plannotator will be available at http://localhost:19432
 
-### [REA](https://github.com/morluto/rea)
+### [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
 
 Installation:
 
 ```bash
-npx rea setup --client opencode
+rea setup --client opencode
 ```
 
 Build image with `--build-arg INSTALL_GHIDRA=1` to enable [Ghidra](https://github.com/NationalSecurityAgency/ghidra) reverse-engineering tools.
