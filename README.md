@@ -16,6 +16,7 @@ Contains:
 + (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
 + (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
 + (optional, `--build-arg INSTALL_LIBREOFFICE=1`) LibreOffice
++ (optional, `--build-arg INSTALL_FFMPEG=1`) FFMPEG
 + (optional, `--build-arg INSTALL_UV=1`) uv, uvx
 + (optional, `--build-arg INSTALL_POSTGRES_STEWARD_MCP=1`) [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
 + (optional, `--build-arg INSTALL_DBHUB=1`) [dbhub](https://github.com/bytebase/dbhub)
