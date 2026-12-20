@@ -62,7 +62,9 @@ docker compose up -d
 
 Use TUI: `docker exec -it opencode opencode`
 
-Use WebUI: `docker exec -it opencode opencode pair` And open link.
+Use WebUI: `docker exec -it opencode opencode pair` and open link.
+
+Use GUI: download desktop app from [OpenCode releases page](https://github.com/anomalyco/opencode/releases), paste link returned by `opencode pair` command.
 
 Connect to local [ollama](https://github.com/ollama/ollama). Add to `~/.config/opencode/opencode.json`:
 
@@ -72,9 +74,54 @@ Connect to local [ollama](https://github.com/ollama/ollama). Add to `~/.config/o
     "settings": {
       "baseURL": "http://127.0.0.1:11434/v1",
     },
+    "models": {
+      "qwen4-gsq-rco:35b-a3b_iq2_s": {
+        "limit": {
+          "context": 256000,
+          "input": 240000,
+        },
+      },
+    },
   },
 },
 ```
+
+Connect to local [llama.cpp](https://github.com/ggml-org/llama.cpp). Add to `~/.config/opencode/opencode.json`:
+
+```json
+"providers": {
+  "llamacpp": {
+    "name": "llama.cpp",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "baseURL": "http://127.0.0.1:9931/v1"
+    },
+    "models": {
+      "qwen4-gsq-rco:35b-a3b_iq2_s": {
+        "name": "qwen4-gsq-rco:35b-a3b_iq2_s",
+        "capabilities": {
+          "tools": true,
+          "input": ["text", "image"],
+          "output": ["text"],
+          "reasoning": {
+            "supported": true,
+            "effort": ["low", "high", "xhigh"]
+          }
+        },
+        "settings": {
+          "reasoningEffort": "high"
+        },
+        "limit": {
+          "context": 256000,
+          "input": 240000
+        }
+      },
+    },
+  },
+},
+```
+
+(replace `qwen4-gsq-rco:35b-a3b_iq2_s` with your model alias and adjust model settings)
 
 ## Plugins and skills
 
