@@ -13,6 +13,7 @@ ARG INSTALL_MERCURIAL="0"
 ARG INSTALL_IMAGEMAGICK="0"
 ARG INSTALL_LIBREOFFICE="0"
 ARG INSTALL_FFMPEG="0"
+ARG INSTALL_PANDOC="0"
 ARG INSTALL_UV="0"
 ARG INSTALL_POSTGRES_STEWARD_MCP="0"
 ARG INSTALL_DBHUB="0"
@@ -121,8 +122,22 @@ RUN apt-get update &&\
     if [ ${INSTALL_LIBREOFFICE} -ne 0 ]; then \
         apt-get install -y libreoffice; \
     fi &&\
+    \
     if [ ${INSTALL_FFMPEG} -ne 0 ]; then \
         apt-get install -y ffmpeg; \
+    fi &&\
+    \
+    if [ ${INSTALL_PANDOC} -ne 0 ]; then \
+        apt-get install -y \
+            pandoc \
+            librsvg2-bin \
+            texlive-latex-extra \
+            texlive-latex-recommended \
+            texlive-xetex \
+            texlive-luatex \
+            libjs-mathjax \
+            libjs-katex \
+            citation-style-language-styles; \
     fi &&\
     \
     if [ ${INSTALL_UV} -ne 0 ]; then \
