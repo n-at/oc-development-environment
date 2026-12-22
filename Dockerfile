@@ -28,6 +28,7 @@ ARG INSTALL_RIZIN="0"
 ARG INSTALL_PLAYWRIGHT_MCP="0"
 ARG INSTALL_PLAYWRIGHT_CLI="0"
 ARG INSTALL_SERENA="0"
+ARG INSTALL_CONTEXT_MODE="0"
 ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.6.7"
@@ -47,6 +48,7 @@ ARG PLAYWRIGHT_MCP_VERSION="0.0.87"
 ARG PLAYWRIGHT_CLI_VERSION="0.1.26"
 ARG SERENA_VERSION="2.1.0"
 ARG RUST_ANALYZER_VERSION="2026-12-14"
+ARG CONTEXT_MODE_VERSION="2.2.24"
 
 ###############################################################################
 # general dependencies
@@ -327,6 +329,14 @@ RUN if [ ${INSTALL_RUST_ANALYZER} -ne 0 ]; then \
         gunzip rust-analyzer.gz &&\
         chmod +x rust-analyzer &&\
         mv rust-analyzer /usr/local/bin; \
+    fi
+
+###############################################################################
+# context-mode
+###############################################################################
+
+RUN if [ ${INSTALL_CONTEXT_MODE} -ne 0 ]; then \
+        npm install -g "context-mode@${CONTEXT_MODE_VERSION}"; \
     fi
 
 ###############################################################################

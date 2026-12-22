@@ -32,6 +32,7 @@ Contains:
 + (optional, `--build-arg INSTALL_PLAYWRIGHT_CLI=1`) [playwright-cli](https://github.com/microsoft/playwright-cli)
 + (optional, `--build-arg INSTALL_PLAYWRIGHT_MCP=1`) [playwright-mcp](https://github.com/microsoft/playwright-mcp)
 + (optional, `--build-arg INSTALL_SERENA=1`) [serena](https://github.com/oraios/serena)
++ (optional, `--build-arg INSTALL_CONTEXT_MODE=1`) [context-mode](https://github.com/mksglu/context-mode)
 
 ## Build
 
@@ -258,6 +259,14 @@ Download LSP components:
 
 ```bash
 serena download-ls-dependencies cpp bash go html java markdown php_phpantom python rust typescript yaml json
+```
+
+### [context-mode](https://github.com/mksglu/context-mode)
+
+Install:
+
+```bash
+context-mode setup
 ```
 
 ## Skill libraries
