@@ -29,13 +29,14 @@ ARG INSTALL_PLAYWRIGHT_MCP="0"
 ARG INSTALL_PLAYWRIGHT_CLI="0"
 ARG INSTALL_SERENA="0"
 ARG INSTALL_CONTEXT_MODE="0"
+ARG INSTALL_CODEGRAPH="0"
 ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.6.7"
 ARG GOLANG_VERSION="1.27"
 ARG NODE_MAJOR="26"
 ARG POSTGRES_STEWARD_MCP_VERSION="1.1.0"
-ARG DBHUB_VERSION="2.4.0"
+ARG DBHUB_VERSION="2.4.1"
 ARG DDGS_VERSION="9.16.1"
 ARG GRAPHIFY_VERSION="0.9.132"
 ARG MARKITDOWN_VERSION="0.1.9"
@@ -49,6 +50,7 @@ ARG PLAYWRIGHT_CLI_VERSION="0.1.26"
 ARG SERENA_VERSION="2.1.0"
 ARG RUST_ANALYZER_VERSION="2026-12-14"
 ARG CONTEXT_MODE_VERSION="2.2.24"
+ARG CODEGRAPH_VERSION="1.6.7"
 
 ###############################################################################
 # general dependencies
@@ -337,6 +339,14 @@ RUN if [ ${INSTALL_RUST_ANALYZER} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_CONTEXT_MODE} -ne 0 ]; then \
         npm install -g "context-mode@${CONTEXT_MODE_VERSION}"; \
+    fi
+
+###############################################################################
+# codegraph
+###############################################################################
+
+RUN if [ ${INSTALL_CODEGRAPH} -ne 0 ]; then \
+        npm install -g "@colbymchenry/codegraph@${CODEGRAPH_VERSION}"; \
     fi
 
 ###############################################################################

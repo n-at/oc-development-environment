@@ -27,4 +27,5 @@ docker image build \
     --build-arg INSTALL_UV=1 \
     --build-arg INSTALL_RUST_ANALYZER=1 \
     --build-arg INSTALL_CONTEXT_MODE=1 \
+    --build-arg INSTALL_CODEGRAPH=1 \
     -t opencode:latest .

@@ -33,6 +33,7 @@ Contains:
 + (optional, `--build-arg INSTALL_PLAYWRIGHT_MCP=1`) [playwright-mcp](https://github.com/microsoft/playwright-mcp)
 + (optional, `--build-arg INSTALL_SERENA=1`) [serena](https://github.com/oraios/serena)
 + (optional, `--build-arg INSTALL_CONTEXT_MODE=1`) [context-mode](https://github.com/mksglu/context-mode)
++ (optional, `--build-arg INSTALL_CODEGRAPH=1`) [CodeGraph](https://github.com/colbymchenry/codegraph)
 
 ## Build
 
@@ -267,6 +268,20 @@ Install:
 
 ```bash
 context-mode setup
+```
+
+### [CodeGraph](https://github.com/colbymchenry/codegraph)
+
+Install:
+
+```bash
+codegraph install --target opencode --location global
+```
+
+Initialize in project:
+
+```bash
+codegraph init
 ```
 
 ## Skill libraries
