@@ -301,17 +301,51 @@ codegraph init
 
 Add configuration into project `opencode.json`.
 
-### [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
+### [dbhub](https://github.com/bytebase/dbhub)
 
 ```json
 "mcp": {
   "servers": {
-    "pg": {
+    "dbhub": {
       "type": "local",
-      "command": ["postgres-steward-mcp"],
+      "command": ["dbhub"],
       "environment": {
-        "DATABASE_URI": "postgres://username:password@localhost:5432/dbname"
+        "DSN": "postgres://username:password@localhost:5432/dbname",
+        "TRANSPORT": "stdio",
       },
+    },
+  },
+},
+```
+
+DSN examples:
+
++ `postgres://user:pass@localhost:5432/app`
++ `sqlite:///./app.db`
++ `clickhouse://default:@localhost:8123/default`
++ `mongodb://user:pass@localhost:27017/app`
++ `redis://user:pass@localhost:6379/0`
+
+### [playwright-mcp](https://github.com/microsoft/playwright-mcp)
+
+```json
+"mcp": {
+  "playwright": {
+    "type": "local",
+    "command": ["playwright-mcp"],
+    "enabled": true
+  }
+}
+```
+
+### [markitdown-mcp](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)
+
+```json
+"mcp": {
+  "servers": {
+    "markitdown": {
+      "type": "local",
+      "command": ["markitdown-mcp"],
     },
   },
 },
@@ -330,31 +364,17 @@ Add configuration into project `opencode.json`.
 },
 ```
 
-### [dbhub](https://github.com/bytebase/dbhub)
+### [postgres-steward-mcp](https://github.com/a-lafon/postgres-steward-mcp)
 
 ```json
 "mcp": {
   "servers": {
-    "dbhub": {
+    "pg": {
       "type": "local",
-      "command": ["dbhub"],
+      "command": ["postgres-steward-mcp"],
       "environment": {
-        "DSN": "postgres://username:password@localhost:5432/dbname",
-        "TRANSPORT": "stdio",
+        "DATABASE_URI": "postgres://username:password@localhost:5432/dbname"
       },
-    },
-  },
-},
-```
-
-### [markitdown-mcp](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)
-
-```json
-"mcp": {
-  "servers": {
-    "markitdown": {
-      "type": "local",
-      "command": ["markitdown-mcp"],
     },
   },
 },
@@ -392,16 +412,4 @@ Add configuration into project `opencode.json`.
     },
   },
 },
-```
-
-### [playwright-mcp](https://github.com/microsoft/playwright-mcp)
-
-```json
-"mcp": {
-  "playwright": {
-    "type": "local",
-    "command": ["playwright-mcp"],
-    "enabled": true
-  }
-}
 ```
