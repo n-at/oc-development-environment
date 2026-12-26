@@ -132,7 +132,7 @@ Connect to local [llama.cpp](https://github.com/ggml-org/llama.cpp). Add to `~/.
 Installation. Add plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-"plugins": ["opencode-mem@3.1.1"]
+"plugins": ["opencode-mem@3.2.1"]
 ```
 
 Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
@@ -140,7 +140,7 @@ Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
 ```json
 "embeddingModel": "Xenova/bge-m3", //for multi-language support
 
-"opencodeProvider": "ollama", //or other model provider configured in OpenCode
+"opencodeProvider": "ollama", //or llamacpp or other model provider configured in OpenCode
 "opencodeModel": "inherit", //use current OpenCode model
 
 "autoCaptureEnabled": true,
@@ -149,7 +149,7 @@ Configuration. Change defaults in `~/.config/opencode/opencode-mem.jsonc`:
 
 Memory explorer will be available at http://localhost:4747
 
-### [plannotator](https://github.com/backnotprop/plannotator)
+### [Plannotator](https://github.com/backnotprop/plannotator)
 
 Installation (or upgrade):
 
@@ -164,8 +164,7 @@ Configuration. Add plugin to `~/.config/opencode/opencode.json`:
 {
   "package": "@plannotator/opencode@latest",
   "options": {
-      "workflow": "plan-agent",
-      "planningAgents": ["plan"]
+      "workflow": "manual"
     },
   },
 ],
@@ -182,17 +181,60 @@ PLANNOTATOR_BIN: "/home/opencode/.local/bin/plannotator"
 
 Plannotator will be available at http://localhost:19432
 
-### [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
+### [CodeGraph](https://github.com/colbymchenry/codegraph)
 
 Installation:
 
 ```bash
-rea setup --client opencode
+codegraph install --target opencode --location global
 ```
 
-Build image with `--build-arg INSTALL_GHIDRA=1` to enable [Ghidra](https://github.com/NationalSecurityAgency/ghidra) reverse-engineering tools.
+Initialize in project:
 
-Build image with `--build-arg INSTALL_RIZIN=1` to enable [Rizin](https://github.com/rizinorg/rizin) reverse-engineering framework.
+```bash
+codegraph init
+```
+
+### [serena](https://github.com/oraios/serena)
+
+Installation:
+
+```bash
+serena init
+```
+
+Download LSP components:
+
+```bash
+serena download-ls-dependencies cpp bash go html java markdown php_phpantom python rust typescript yaml json
+```
+
+**Note** Serena 2.1.0 not yet support OpenCode. Download [context file](https://github.com/oraios/serena/blob/main/src/serena/resources/config/contexts/opencode.yml) to `~/.serena/opencode.yml`.
+
+Add MCP server:
+
+```json
+"mcp": {
+  "servers": {
+    "serena": {
+      "type": "local",
+      "codemode": false,
+      "command": [
+        "serena",
+        "start-mcp-server",
+        "--context", "/home/opencode/.serena/opencode.yml",
+        "--project-from-cwd"
+      ]
+    }
+  }
+}
+```
+
+Initialize in project:
+
+```bash
+serena project create
+```
 
 ### [find-skills](https://github.com/vercel-labs/skills)
 
@@ -206,26 +248,6 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 
 #globally
 npx skills add https://github.com/vercel-labs/skills --skill find-skills --agent opencode -g
-```
-
-### [Graphify](https://github.com/Graphify-Labs/graphify)
-
-Install globally:
-
-```bash
-graphify install --platform opencode
-```
-
-Install in project directory:
-
-```bash
-graphify install --project --platform opencode
-```
-
-In project opened at OpenCode:
-
-```plain
-/graphify .
 ```
 
 ### [playwright-cli](https://github.com/microsoft/playwright-cli)
@@ -248,40 +270,44 @@ Open dashboard:
 playwright-cli show --port=9223
 ```
 
-### [serena](https://github.com/oraios/serena)
+### [REA: Reverse Engineer Anything](https://github.com/morluto/rea)
+
+Installation:
+
+```bash
+rea setup --client opencode
+```
+
+Build image with `--build-arg INSTALL_GHIDRA=1` to enable [Ghidra](https://github.com/NationalSecurityAgency/ghidra) reverse-engineering tools.
+
+Build image with `--build-arg INSTALL_RIZIN=1` to enable [Rizin](https://github.com/rizinorg/rizin) reverse-engineering framework.
+
+### [Graphify](https://github.com/Graphify-Labs/graphify)
+
+Install globally:
+
+```bash
+graphify install --platform opencode
+```
 
 Install in project directory:
 
 ```bash
-serena init
+graphify install --project --platform opencode
 ```
 
-Download LSP components:
+In project opened at OpenCode:
 
-```bash
-serena download-ls-dependencies cpp bash go html java markdown php_phpantom python rust typescript yaml json
+```plain
+/graphify .
 ```
 
 ### [context-mode](https://github.com/mksglu/context-mode)
 
-Install:
+Installation:
 
 ```bash
 context-mode setup
-```
-
-### [CodeGraph](https://github.com/colbymchenry/codegraph)
-
-Install:
-
-```bash
-codegraph install --target opencode --location global
-```
-
-Initialize in project:
-
-```bash
-codegraph init
 ```
 
 ## Skill libraries
