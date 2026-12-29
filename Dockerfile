@@ -156,7 +156,8 @@ ENV LANG="en_US.UTF-8" \
     JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64" \
     RUSTUP_HOME="/opt/rust/rustup" \
     CARGO_HOME="/opt/rust/cargo" \
-    GHIDRA_INSTALL_DIR="/opt/ghidra_12.2_PUBLIC"
+    GHIDRA_INSTALL_DIR="/opt/ghidra_12.2_PUBLIC" \
+    RIZIN_INSTALL_DIR="/opt/rizin"
 
 ###############################################################################
 # user & group    
@@ -213,6 +214,38 @@ RUN if [ ${INSTALL_RUST} -ne 0 ]; then \
     fi
 
 ###############################################################################
+# serena
+###############################################################################
+
+RUN if [ ${INSTALL_SERENA} -ne 0 ]; then \
+        pipx install --global "serena-agent==${SERENA_VERSION}"; \
+    fi
+
+###############################################################################
+# context-mode
+###############################################################################
+
+RUN if [ ${INSTALL_CONTEXT_MODE} -ne 0 ]; then \
+        npm install -g "context-mode@${CONTEXT_MODE_VERSION}"; \
+    fi
+
+###############################################################################
+# codegraph
+###############################################################################
+
+RUN if [ ${INSTALL_CODEGRAPH} -ne 0 ]; then \
+        npm install -g "@colbymchenry/codegraph@${CODEGRAPH_VERSION}"; \
+    fi
+
+###############################################################################
+# dbhub
+###############################################################################
+
+RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
+        npm install -g "@bytebase/dbhub@${DBHUB_VERSION}"; \
+    fi
+
+###############################################################################
 # postgres-steward-mcp
 ###############################################################################
 
@@ -228,19 +261,53 @@ RUN if [ ${INSTALL_POSTGRES_STEWARD_MCP} -ne 0 ]; then \
     fi
 
 ###############################################################################
+# redis-mcp-server
+###############################################################################
+
+RUN if [ ${INSTALL_REDIS_MCP_SERVER} -ne 0 ]; then \
+        pipx install --global "redis-mcp-server==${REDIS_MCP_SERVER_VERSION}"; \
+    fi
+
+###############################################################################
+# mongodb-lens
+###############################################################################
+
+RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
+        npm install -g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
+    fi
+
+###############################################################################
+# markitdown
+###############################################################################
+
+RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
+    pipx install --global \
+        "markitdown[all]==${MARKITDOWN_VERSION}" \
+        "markitdown-mcp==${MARKITDOWN_MCP_VERSION}"; \
+    fi
+
+###############################################################################
+# playwright-cli
+###############################################################################
+
+RUN if [ ${INSTALL_PLAYWRIGHT_CLI} -ne 0 ]; then \
+        npm install -g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}"; \
+    fi
+
+###############################################################################
+# playwright-mcp
+###############################################################################
+
+RUN if [ ${INSTALL_PLAYWRIGHT_MCP} -ne 0 ]; then \
+        npm install -g "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}"; \
+    fi
+
+###############################################################################
 # ddgs[mcp]
 ###############################################################################
 
 RUN if [ ${INSTALL_DDGS} -ne 0 ]; then \
         pipx install --global "ddgs[mcp]==${DDGS_VERSION}"; \
-    fi
-
-###############################################################################
-# dbhub
-###############################################################################
-
-RUN if [ ${INSTALL_DBHUB} -ne 0 ]; then \
-        npm install -g "@bytebase/dbhub@${DBHUB_VERSION}"; \
     fi
 
 ###############################################################################
@@ -279,72 +346,6 @@ RUN if [ ${INSTALL_RIZIN} -ne 0 ]; then \
         curl -fsSL https://download.opensuse.org/repositories/home:RizinOrg/xUbuntu_24.04/Release.key | gpg --dearmor | tee /etc/apt/trusted.gpg.d/home_RizinOrg.gpg > /dev/null &&\
         apt-get update &&\
         apt-get install -y rizin; \
-    fi
-
-###############################################################################
-# markitdown
-###############################################################################
-
-RUN if [ ${INSTALL_MARKITDOWN} -ne 0 ]; then \
-    pipx install --global \
-        "markitdown[all]==${MARKITDOWN_VERSION}" \
-        "markitdown-mcp==${MARKITDOWN_MCP_VERSION}"; \
-    fi
-
-###############################################################################
-# redis-mcp-server
-###############################################################################
-
-RUN if [ ${INSTALL_REDIS_MCP_SERVER} -ne 0 ]; then \
-        pipx install --global "redis-mcp-server==${REDIS_MCP_SERVER_VERSION}"; \
-    fi
-
-###############################################################################
-# mongodb-lens
-###############################################################################
-
-RUN if [ ${INSTALL_MONGODB_LENS} -ne 0 ]; then \
-        npm install -g "mongodb-lens@${MONGODB_LENS_VERSION}"; \
-    fi
-
-###############################################################################
-# playwright-cli
-###############################################################################
-
-RUN if [ ${INSTALL_PLAYWRIGHT_CLI} -ne 0 ]; then \
-        npm install -g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}"; \
-    fi
-
-###############################################################################
-# playwright-mcp
-###############################################################################
-
-RUN if [ ${INSTALL_PLAYWRIGHT_MCP} -ne 0 ]; then \
-        npm install -g "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}"; \
-    fi
-
-###############################################################################
-# serena
-###############################################################################
-
-RUN if [ ${INSTALL_SERENA} -ne 0 ]; then \
-        pipx install --global "serena-agent==${SERENA_VERSION}"; \
-    fi
-
-###############################################################################
-# context-mode
-###############################################################################
-
-RUN if [ ${INSTALL_CONTEXT_MODE} -ne 0 ]; then \
-        npm install -g "context-mode@${CONTEXT_MODE_VERSION}"; \
-    fi
-
-###############################################################################
-# codegraph
-###############################################################################
-
-RUN if [ ${INSTALL_CODEGRAPH} -ne 0 ]; then \
-        npm install -g "@colbymchenry/codegraph@${CODEGRAPH_VERSION}"; \
     fi
 
 ###############################################################################
