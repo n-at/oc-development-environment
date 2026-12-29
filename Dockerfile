@@ -46,6 +46,7 @@ ARG REDIS_MCP_SERVER_VERSION="0.5.1"
 ARG MONGODB_LENS_VERSION="9.2.0"
 ARG REA_VERSION="7.1.0"
 ARG GHIDRA_VERSION="Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016"
+ARG RIZIN_VERSION="v0.9.1"
 ARG PLAYWRIGHT_MCP_VERSION="0.0.88"
 ARG PLAYWRIGHT_CLI_VERSION="0.1.27"
 ARG SERENA_VERSION="2.1.0"
@@ -342,10 +343,13 @@ RUN if [ ${INSTALL_GHIDRA} -ne 0 ]; then \
 ###############################################################################
 
 RUN if [ ${INSTALL_RIZIN} -ne 0 ]; then \
-        echo 'deb http://download.opensuse.org/repositories/home:/RizinOrg/xUbuntu_24.04/ /' | tee /etc/apt/sources.list.d/home:RizinOrg.list &&\
-        curl -fsSL https://download.opensuse.org/repositories/home:RizinOrg/xUbuntu_24.04/Release.key | gpg --dearmor | tee /etc/apt/trusted.gpg.d/home_RizinOrg.gpg > /dev/null &&\
-        apt-get update &&\
-        apt-get install -y rizin; \
+        cd /opt &&\
+        mkdir rizin &&\
+        cd rizin &&\
+        wget -O rizin.tar.xz "https://github.com/rizinorg/rizin/releases/download/${RIZIN_VERSION}/rizin-${RIZIN_VERSION}-static-x86_64.tar.xz" &&\
+        tar -xvf rizin.tar.xz &&\
+        rm rizin.tar.xz &&\
+        ln -s /opt/rizin/bin/rizin /usr/local/bin/rizin; \
     fi
 
 ###############################################################################
