@@ -9,10 +9,9 @@ Contains:
 + git, wget, curl, mc, micro, jq, yq, ...
 + (optional, `--build-arg INSTALL_CPP=1`) GCC, make, cmake
 + (optional, `--build-arg INSTALL_JAVA=1`) OpenJDK 25, maven, gradle
-+ (optional, `--build-arg INSTALL_RUST=1`) Rust 1.93, cargo
-+ (optional, `--build-arg INSTALL_RUST_ANALYZER=1`) [rust-analyzer](https://github.com/rust-lang/rust-analyzer)
++ (optional, `--build-arg INSTALL_GOLANG=1`) Go 1.27, gopls
++ (optional, `--build-arg INSTALL_RUST=1`) Rust 1.101, cargo, rust-analyzer
 + (optional, `--build-arg INSTALL_PHP=1`) PHP 8.5, composer
-+ (optional, `--build-arg INSTALL_GOLANG=1`) Go 1.27
 + (optional, `--build-arg INSTALL_MERCURIAL=1`) mercurial
 + (optional, `--build-arg INSTALL_IMAGEMAGICK=1`) Imagemagick
 + (optional, `--build-arg INSTALL_LIBREOFFICE=1`) LibreOffice

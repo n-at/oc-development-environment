@@ -34,10 +34,11 @@ ARG INSTALL_ADDITIONAL=""
 
 ARG OPENCODE_VERSION="2.6.7"
 ARG GOLANG_VERSION="1.27"
+ARG RUST_VERSION="1.101.0"
 ARG NODE_MAJOR="26"
 ARG POSTGRES_STEWARD_MCP_VERSION="1.1.0"
 ARG DBHUB_VERSION="2.9.0"
-ARG DDGS_VERSION="9.16.1"
+ARG DDGS_VERSION="9.16.3"
 ARG GRAPHIFY_VERSION="0.9.137"
 ARG MARKITDOWN_VERSION="0.1.10"
 ARG MARKITDOWN_MCP_VERSION="0.0.1a9"
@@ -92,10 +93,6 @@ RUN apt-get update &&\
     \
     if [ ${INSTALL_MERCURIAL} -ne 0 ]; then \
         apt-get install -y mercurial; \
-    fi &&\
-    \
-    if [ ${INSTALL_RUST} -ne 0 ]; then \
-        apt-get install -y rustc cargo; \
     fi &&\
     \
     if [ ${INSTALL_JAVA} -ne 0 ]; then \
@@ -157,6 +154,8 @@ RUN apt-get update &&\
 
 ENV LANG="en_US.UTF-8" \
     JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64" \
+    RUSTUP_HOME="/opt/rust/rustup" \
+    CARGO_HOME="/opt/rust/cargo" \
     GHIDRA_INSTALL_DIR="/opt/ghidra_12.2_PUBLIC"
 
 ###############################################################################
@@ -200,6 +199,17 @@ RUN if [ ${INSTALL_GOLANG} -ne 0 ]; then \
         apt-get update &&\
         apt-get install -y golang gopls "golang-${GOLANG_VERSION}" &&\
         rm -rf /var/lib/apt/lists/*; \
+    fi
+
+###############################################################################
+# rust
+###############################################################################
+
+RUN if [ ${INSTALL_RUST} -ne 0 ]; then \
+        apt-get update &&\
+        apt-get install -y rustup &&\
+        rustup default "${RUST_VERSION}" &&\
+        rustup component add rust-analyzer; \
     fi
 
 ###############################################################################
@@ -319,18 +329,6 @@ RUN if [ ${INSTALL_PLAYWRIGHT_MCP} -ne 0 ]; then \
 
 RUN if [ ${INSTALL_SERENA} -ne 0 ]; then \
         pipx install --global "serena-agent==${SERENA_VERSION}"; \
-    fi
-
-###############################################################################
-# rust-analyzer
-###############################################################################
-
-RUN if [ ${INSTALL_RUST_ANALYZER} -ne 0 ]; then \
-        cd /opt &&\
-        wget -O rust-analyzer.gz "https://github.com/rust-lang/rust-analyzer/releases/download/${RUST_ANALYZER_VERSION}/rust-analyzer-x86_64-unknown-linux-gnu.gz" &&\
-        gunzip rust-analyzer.gz &&\
-        chmod +x rust-analyzer &&\
-        mv rust-analyzer /usr/local/bin; \
     fi
 
 ###############################################################################
